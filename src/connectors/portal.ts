@@ -21,9 +21,16 @@ import type { PortalData } from "./types.ts";
  */
 export const PORTAL_URL = "https://portal.miuegypt.edu.eg/";
 
-/** Runs inside the portal WebView; posts the saved Bearer token back to the app once sign-in completes. */
+/**
+ * Runs inside the portal WebView. Two jobs, both on the student's own session:
+ *  - read the Bearer token the portal saves after sign-in (so we can call its API later), and
+ *  - record the portal's own `/api/…` responses as the student opens their Schedule, Grades and
+ *    Attendance, so those endpoints can be mapped exactly instead of guessed.
+ * Everything is posted back to the app; nothing leaves the phone on its own.
+ */
 export const READ_TOKEN_JS = `
 (function () {
+  function send(o) { try { window.ReactNativeWebView.postMessage(JSON.stringify(o)); } catch (e) {} }
   function look() {
     try {
       for (var i = 0; i < localStorage.length; i++) {
@@ -33,13 +40,29 @@ export const READ_TOKEN_JS = `
           var v = raw; try { v = JSON.parse(raw); } catch (e) {}
           if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) {} }
           var token = v && (v.token || v.access_token);
-          if (token) { window.ReactNativeWebView.postMessage(JSON.stringify({ token: token, userName: v.userName })); return true; }
+          if (token) { send({ type: 'token', token: token, userName: v.userName }); return true; }
         }
       }
     } catch (e) {}
     return false;
   }
   if (!look()) { var t = setInterval(function () { if (look()) clearInterval(t); }, 1000); }
+  // Record the portal's own data calls.
+  try {
+    var X = XMLHttpRequest.prototype, open = X.open, sendM = X.send;
+    X.open = function (m, u) { this.__u = u; return open.apply(this, arguments); };
+    X.send = function () {
+      var self = this;
+      this.addEventListener('load', function () {
+        try {
+          var u = String(self.__u || '');
+          if (u.indexOf('/api/') !== -1 && self.responseText && self.responseText.length < 200000)
+            send({ type: 'capture', url: u, body: self.responseText });
+        } catch (e) {}
+      });
+      return sendM.apply(this, arguments);
+    };
+  } catch (e) {}
   true;
 })();
 `;

@@ -1,6 +1,8 @@
-import { Platform, Pressable, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Platform, Pressable, Share, Text, View } from "react-native";
 import { startRinging, stopRinging } from "../../alarms/player";
 import { requestAlarmPermission } from "../../alarms/scheduler";
+import { getCaptures } from "../../connectors/session";
 import { TONES } from "../../alarms/tones";
 import { ago, clock, fmtDate } from "../../core/dates";
 import { alarmEvents, nextPlan } from "../../core/schedule";
@@ -17,6 +19,12 @@ const mins = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m %
 export default function Settings() {
   const { s, setPrefs, sync, unlink, signOut } = useStore();
   const c = useColors(), now = useNow();
+  const [captures, setCaptures] = useState(0);
+  useEffect(() => { getCaptures().then(x => setCaptures(x.length)); }, [s.links.portal]);
+  const sendCapture = async () => {
+    const x = await getCaptures();
+    if (x.length) await Share.share({ message: JSON.stringify(x) }).catch(() => {});
+  };
   if (!s.profile || !s.user) return null;
   const pr = s.prefs, p = s.profile, plan = nextPlan(s.slots, p, s.attendance, pr, new Date(now));
   const set = <K extends keyof Prefs>(k: K) => (v: Prefs[K]) => setPrefs({ [k]: v } as Partial<Prefs>);
@@ -103,6 +111,11 @@ export default function Settings() {
         ))}
         <View style={{ paddingVertical: 12 }}><Button label="Sync now" kind="plain" icon="refresh" onPress={sync} /></View>
       </Card>
+
+      {captures > 0 ? <Card>
+        <Row icon="building" title="Finish portal setup" sub="Send the schedule and grades MiGPA recorded so real portal data can be switched on" last />
+        <View style={{ paddingTop: 10 }}><Button label="Send portal data" kind="plain" icon="refresh" onPress={sendCapture} /></View>
+      </Card> : null}
 
       <Button label="Sign out" kind="danger" onPress={signOut} />
     </Screen>

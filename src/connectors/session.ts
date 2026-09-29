@@ -1,5 +1,18 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
+
+/** Raw portal API responses the WebView recorded during the student's own session, kept so the
+ * timetable/grades/attendance can be mapped exactly. Not secret on their own, so plain storage is fine. */
+const CAPTURE_KEY = "migpa.portalCaptures";
+export interface Capture { url: string; body: string; at: number }
+
+export async function saveCaptures(list: Capture[]): Promise<void> {
+  try { await AsyncStorage.setItem(CAPTURE_KEY, JSON.stringify(list.slice(-40))); } catch { /* ignore */ }
+}
+export async function getCaptures(): Promise<Capture[]> {
+  try { const r = await AsyncStorage.getItem(CAPTURE_KEY); return r ? JSON.parse(r) as Capture[] : []; } catch { return []; }
+}
 
 /**
  * Small key/value store for the tokens the connectors get after the student signs in.
