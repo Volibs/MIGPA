@@ -1,0 +1,52 @@
+name: Android app
+
+# Builds an installable MiGPA .apk on GitHub's servers.
+# Run it from the Actions tab (Run workflow), or it runs on every push to main that changes the app.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["site/**", "**.md"]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install
+        run: npm ci
+
+      - name: Check
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Generate the Android project
+        run: npx expo prebuild --platform android --no-install
+        env:
+          EXPO_NO_TELEMETRY: 1
+
+      - name: Build the APK
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+
+      - name: Name the file
+        run: cp android/app/build/outputs/apk/release/app-release.apk MiGPA-android.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MiGPA-android
+          path: MiGPA-android.apk
+          retention-days: 30
