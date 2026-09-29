@@ -1,0 +1,27 @@
+name: Probe MIU sites
+on:
+  push:
+    branches: [probe]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Portal
+        run: |
+          set -x
+          UA="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/128 Mobile Safari/537.36"
+          for base in https://portal.miuegypt.edu.eg https://portal.miuegypt.edu.eg/portalpwa ; do
+            echo "=================== $base"
+            curl -sSL -A "$UA" -D - "$base/" -o page.html || true
+            cat page.html | head -c 4000; echo
+            for s in $(grep -oE '(src|href)="[^"]+\.(js|json)[^"]*"' page.html | sed -E 's/^(src|href)="//; s/"$//'); do
+              case "$s" in http*) u="$s";; /*) u="https://portal.miuegypt.edu.eg$s";; *) u="$base/$s";; esac
+              echo "------- $u"
+              curl -sSL -A "$UA" "$u" -o f.js || continue
+              wc -c f.js
+              grep -oE '"https?://[^"]{4,120}"|'"'"'https?://[^'"'"']{4,120}'"'"'' f.js | sort -u | head -60
+              grep -oE '"(/?api|/?Api|/?API)[^"]{0,100}"' f.js | sort -u | head -150
+              grep -oE '[A-Za-z]*(Url|URL|BaseUrl|baseUrl|apiUrl|ApiUrl|endpoint)[A-Za-z]*\s*[:=]\s*"[^"]{0,150}"' f.js | sort -u | head -40
+              grep -oE '"[A-Za-z/]*(Student|student|Login|login|Token|token|Schedule|schedule|Transcript|transcript|Attendance|attendance|Payment|payment|GPA|Gpa|Grade|grade)[A-Za-z/]*"' f.js | sort -u | head -150
+            done
+          done
