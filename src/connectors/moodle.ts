@@ -1,3 +1,4 @@
+import * as WebBrowser from "expo-web-browser";
 import type { MoodleData } from "./types.ts";
 
 /**
@@ -24,6 +25,18 @@ export function parseLaunchToken(url: string): string | null {
     const parts = globalThis.atob(decodeURIComponent(m[1])).split(":::");
     return parts[1] || null;
   } catch { return null; }
+}
+
+/**
+ * Opens MIU's Moodle sign-in (the same page the official Moodle app uses) in a secure in-app browser.
+ * The student signs in with "Continue with Google"; Moodle then redirects to `migpa://token=…` and we
+ * keep only that web-service token. Returns null if the student cancels.
+ */
+export async function signInMoodle(): Promise<string | null> {
+  const passport = String(Math.random() * 1000);
+  const result = await WebBrowser.openAuthSessionAsync(launchUrl(passport), "migpa://");
+  if (result.type !== "success" || !result.url) return null;
+  return parseLaunchToken(result.url);
 }
 
 async function call<T>(token: string, fn: string, params: Record<string, string | number> = {}): Promise<T> {

@@ -1,6 +1,10 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { moodleDemo, portalDemo } from "../connectors/demo";
+import { fetchMoodle, signInMoodle } from "../connectors/moodle";
+import { fetchPortal } from "../connectors/portal";
+import { clearToken, getToken, setToken } from "../connectors/session";
+import type { MoodleData, PortalData } from "../connectors/types";
 import { applyMoodle, applyPortal, sampleCheckins } from "../core/sync";
 import { emptyState, defaultPrefs, type AttendanceMark, type Prefs, type State, type User } from "../core/types";
 import { rescheduleAlarms } from "../alarms/scheduler";
@@ -12,7 +16,12 @@ interface Store {
   ready: boolean;
   signIn(u: User): void;
   signOut(): void;
-  link(which: "portal" | "moodle"): void;
+  /** Opens MIU's Moodle sign-in; returns true once a real token is stored. */
+  linkMoodle(): Promise<boolean>;
+  /** Called by the portal WebView once it has read the student's session token. */
+  linkPortal(token: string): Promise<void>;
+  /** Links an account to sample data (used for the web preview and testing). */
+  linkSample(which: "portal" | "moodle"): void;
   unlink(which: "portal" | "moodle"): void;
   sync(): Promise<void>;
   finishOnboarding(): Promise<void>;
@@ -22,6 +31,22 @@ interface Store {
 }
 
 const Ctx = createContext<Store | null>(null);
+
+/** Pull fresh data for each linked account: real when a token exists, sample otherwise. */
+async function pull(links: State["links"]) {
+  let portal: PortalData | null = null, moodle: MoodleData | null = null;
+  if (links.moodle) {
+    const t = await getToken("moodle");
+    moodle = t ? await fetchMoodle(t).catch(() => moodleDemo()) : moodleDemo();
+  }
+  if (links.portal) {
+    const t = await getToken("portal");
+    // Real portal sign-in gives a token, but its schedule/grades endpoints aren't mapped yet,
+    // so fetchPortal throws and we keep sample data for those until they are.
+    portal = t ? await fetchPortal({ token: t }).catch(() => portalDemo()) : portalDemo();
+  }
+  return { portal, moodle };
+}
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [s, setS] = useState<State>(emptyState);
@@ -40,27 +65,38 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const update = useCallback((fn: (s: State) => State) => setS(prev => fn(prev)), []);
 
   const sync = useCallback(async () => {
-    // Real connectors plug in here (connectors/moodle.ts fetchMoodle, connectors/portal.ts fetchPortal).
-    // Until the portal endpoints are mapped, a sample student is used.
+    const { portal, moodle } = await pull(s.links);
     setS(prev => {
       let next = prev;
-      if (prev.links.portal) next = { ...applyPortal(next, portalDemo()), links: { ...next.links, portal: { at: Date.now() } } };
-      if (prev.links.moodle) next = { ...applyMoodle(next, moodleDemo()), links: { ...next.links, moodle: { at: Date.now() } } };
+      if (portal) next = { ...applyPortal(next, portal), links: { ...next.links, portal: { at: Date.now() } } };
+      if (moodle) next = { ...applyMoodle(next, moodle), links: { ...next.links, moodle: { at: Date.now() } } };
       return next;
     });
-  }, []);
+  }, [s.links]);
 
   const store = useMemo<Store>(() => ({
     s, ready, update, sync,
     signIn: u => setS(prev => ({ ...prev, user: u })),
-    signOut: () => setS(emptyState()),
-    link: which => setS(prev => ({ ...prev, links: { ...prev.links, [which]: { at: 0 } } })),
-    unlink: which => setS(prev => ({ ...prev, onboarded: false, links: { ...prev.links, [which]: null } })),
+    signOut: () => { clearToken("moodle"); clearToken("portal"); setS(emptyState()); },
+    linkMoodle: async () => {
+      const token = await signInMoodle();
+      if (!token) return false;
+      await setToken("moodle", token);
+      setS(prev => ({ ...prev, links: { ...prev.links, moodle: { at: 0 } } }));
+      return true;
+    },
+    linkPortal: async token => {
+      await setToken("portal", token);
+      setS(prev => ({ ...prev, links: { ...prev.links, portal: { at: 0 } } }));
+    },
+    linkSample: which => setS(prev => ({ ...prev, links: { ...prev.links, [which]: { at: 0 } } })),
+    unlink: which => { clearToken(which); setS(prev => ({ ...prev, onboarded: false, links: { ...prev.links, [which]: null } })); },
     finishOnboarding: async () => {
+      const { portal, moodle } = await pull(s.links);
       setS(prev => {
         let next = prev;
-        if (prev.links.portal) next = applyPortal(next, portalDemo());
-        if (prev.links.moodle) next = applyMoodle(next, moodleDemo());
+        if (portal) next = applyPortal(next, portal);
+        if (moodle) next = applyMoodle(next, moodle);
         next = sampleCheckins(next);
         return { ...next, onboarded: true, links: { portal: prev.links.portal && { at: Date.now() }, moodle: prev.links.moodle && { at: Date.now() } } };
       });
