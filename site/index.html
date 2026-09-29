@@ -1,0 +1,289 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get MiGPA</title>
+<meta name="description" content="MiGPA puts your MIU timetable, rooms, GPA, attendance and deadlines in one app. Download for Android, iPhone, Windows and Mac.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: navy hero with the real alarm screen on a phone, then one row of download cards, then what the app does. Colors are the app's own. */
+:root {
+  --bg: #f3f5fa; --surface: #ffffff; --surface2: #eef1f8; --ink: #0d1733; --muted: #5d6886; --line: #e2e6f0;
+  --brand: #2446d8; --brand-ink: #ffffff; --brand-soft: #e7ecff;
+  --hero: #0d1733; --hero2: #1b2a57; --hero-ink: #ffffff; --hero-muted: #aeb8d6;
+  --gold: #f2a93b; --ok: #0e7048; --ok-soft: #e1f4ea; --bad: #c9362b; --lab: #0e7c86; --lab-soft: #dff3f4;
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --wrap: 1080px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0a0f1f; --surface: #121a31; --surface2: #19223d; --ink: #e9edf8; --muted: #9aa5c4; --line: #232d4a;
+  --brand: #6f8cff; --brand-ink: #0a0f1f; --brand-soft: #1c2753; --hero: #0f1733; --hero2: #22306a;
+  --ok: #3fc28a; --ok-soft: #10301f; --bad: #ff6b5e; --lab: #3cc3cf; --lab-soft: #0f3034; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #0a0f1f; --surface: #121a31; --surface2: #19223d; --ink: #e9edf8; --muted: #9aa5c4; --line: #232d4a;
+  --brand: #6f8cff; --brand-ink: #0a0f1f; --brand-soft: #1c2753; --hero: #0f1733; --hero2: #22306a;
+  --ok: #3fc28a; --ok-soft: #10301f; --bad: #ff6b5e; --lab: #3cc3cf; --lab-soft: #0f3034; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: 20px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 90% at 85% 0%, var(--hero2) 0%, var(--hero) 60%); color: var(--hero-ink); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px; }
+.logo { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 20px; text-decoration: none; }
+.mark { width: 30px; height: 30px; border-radius: 9px; background: var(--gold); color: #0d1733; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+.nav a.cta { font-weight: 700; font-size: 14px; text-decoration: none; padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,0.1); }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; padding-block: 36px 64px; }
+.hero-grid > * { min-width: 0; }
+.eyebrow { color: var(--gold); font-weight: 800; font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.04; font-weight: 800; margin-top: 14px; }
+.hero .lede { color: var(--hero-muted); font-size: 18px; max-width: 34ch; margin-top: 16px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 9px; font: inherit; font-weight: 800; font-size: 15px; border: 0; border-radius: 14px; padding: 14px 20px; text-decoration: none; cursor: pointer; }
+.btn svg { width: 19px; height: 19px; flex: none; }
+.btn-primary { background: var(--gold); color: #0d1733; }
+.btn-ghost { background: rgba(255,255,255,0.1); color: var(--hero-ink); }
+.btn[aria-disabled="true"] { cursor: default; }
+.hero .note { color: var(--hero-muted); font-size: 13px; margin-top: 12px; }
+
+/* Phone showing the real alarm screen */
+.phone { justify-self: center; width: min(290px, 100%); aspect-ratio: 9 / 18.5; max-width: 100%; border-radius: 42px; padding: 11px; background: #050914; box-shadow: 0 30px 80px rgba(0,0,0,0.45), inset 0 0 0 2px #26304f; }
+.screen { height: 100%; border-radius: 32px; background: #0d1733; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px 14px; text-align: center; color: #fff; }
+.alarm-tag { display: flex; align-items: center; gap: 6px; color: var(--gold); font-weight: 800; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+.alarm-tag svg { width: 14px; height: 14px; }
+.clock { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1; }
+.course { font-weight: 800; font-size: 14px; }
+.slot { width: 100%; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); border-radius: 14px; padding: 10px; display: grid; gap: 5px; justify-items: center; font-size: 12px; font-weight: 600; }
+.pill { font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 99px; background: #dff3f4; color: #0e7c86; }
+.slot-note { color: #c3cbe4; font-size: 12px; line-height: 1.4; }
+.alarm-btns { display: flex; gap: 6px; width: 100%; }
+.alarm-btns span { flex: 1; border-radius: 11px; padding: 9px 4px; font-size: 12px; font-weight: 800; }
+.alarm-btns span:first-child { background: rgba(255,255,255,0.12); }
+.alarm-btns span:last-child { background: #2446d8; }
+
+/* Downloads */
+section { padding-block: 64px 0; }
+.sec-head { display: grid; gap: 8px; margin-bottom: 24px; }
+.sec-head h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 800; }
+.sec-head p { color: var(--muted); max-width: 60ch; }
+.downloads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.dl { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.dl.mine { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.dl-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dl-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--surface2); display: grid; place-items: center; color: var(--ink); }
+.dl-icon svg { width: 22px; height: 22px; }
+.chip { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: var(--surface2); color: var(--muted); white-space: nowrap; }
+.chip.ready { background: var(--ok-soft); color: var(--ok); }
+.chip.you { background: var(--brand-soft); color: var(--brand); }
+.dl h3 { font-size: 19px; font-weight: 800; }
+.dl .how { color: var(--muted); font-size: 14px; flex: 1; }
+.dl .req { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+.dl .btn { justify-content: center; width: 100%; }
+.btn-dl { background: var(--brand); color: var(--brand-ink); }
+.btn-dl[aria-disabled="true"] { background: var(--surface2); color: var(--muted); }
+
+/* Features */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.feat { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.feat .fig { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--brand); line-height: 1.1; }
+.feat h3 { font-size: 17px; font-weight: 800; }
+.feat p { color: var(--muted); font-size: 14.5px; }
+.meter { height: 8px; border-radius: 99px; background: var(--surface2); overflow: hidden; position: relative; }
+.meter i { position: absolute; inset: 0 auto 0 0; width: 12%; background: var(--ok); border-radius: 99px; }
+.meter b { position: absolute; top: -3px; bottom: -3px; left: 25%; width: 2px; background: var(--bad); }
+.meter-cap { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.math { font-size: 13px; color: var(--muted); background: var(--surface2); border-radius: 12px; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+.math strong { color: var(--ink); }
+
+/* Trust + footer */
+.trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.trust > div { display: grid; gap: 6px; min-width: 0; }
+.trust h3 { font-size: 16px; font-weight: 800; }
+.trust p { color: var(--muted); font-size: 14.5px; }
+footer { margin-top: 72px; border-top: 1px solid var(--line); padding-block: 24px 40px; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; padding-block: 16px 48px; }
+  .downloads { grid-template-columns: repeat(2, 1fr); }
+  .features, .trust { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .wrap { padding-inline: 16px; }
+  .downloads, .features, .trust { grid-template-columns: 1fr; }
+  .phone { width: 250px; }
+  .nav a.cta { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .phone { animation: ring 3.2s ease-in-out 0.6s 2; }
+  @keyframes ring { 0%, 18%, 100% { transform: rotate(0); } 3%, 9%, 15% { transform: rotate(-2deg); } 6%, 12% { transform: rotate(2deg); } }
+}
+</style>
+</head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.23A11.4 11.4 0 0 0 12 8.2c-1.77 0-3.43.35-4.91.95L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.64c-.02-2.3 1.88-3.4 1.96-3.46a4.22 4.22 0 0 0-3.32-1.8c-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79a4.44 4.44 0 0 0-3.75 2.28c-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23a9.8 9.8 0 0 0 1.25-2.57 3.97 3.97 0 0 1-2.38-3.68zM14.1 5.9A3.97 3.97 0 0 0 15.04 3a4.05 4.05 0 0 0-2.62 1.36 3.8 3.8 0 0 0-.96 2.8 3.36 3.36 0 0 0 2.64-1.26z"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.1l7.4-1v7.2H3V5.1zm0 13.8l7.4 1v-7.1H3v6.1zm8.2 1.1L21 21.4v-8.6h-9.8V20zm0-15.9v7.3H21V2.6l-9.8 1.5z"/></symbol>
+  <symbol id="i-mac" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5V16H3V5.5zM1.5 16h21l-1 2.5a1.5 1.5 0 0 1-1.4 1H3.9a1.5 1.5 0 0 1-1.4-1L1.5 16z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-alarm" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-11v4l2.5 2M4 4l3-2M20 4l-3-2"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="#top" id="top"><span class="mark">Mi</span>MiGPA</a>
+      <a class="cta" href="#download">Download</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">For MIU students</div>
+        <h1>Your whole semester in one app.</h1>
+        <p class="lede">Timetable, rooms, GPA, attendance and deadlines from the Student Portal and Moodle. Sign in once and MiGPA keeps it all up to date.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="hero-btn" href="#download"><svg><use href="#i-down"/></svg><span>Download MiGPA</span></a>
+          <a class="btn btn-ghost" href="#features">See what it does</a>
+        </div>
+        <p class="note" id="hero-note">Free. Android, iPhone, Windows and Mac.</p>
+      </div>
+      <div class="phone" role="img" aria-label="MiGPA wake-up alarm showing the first class, its room and when to leave">
+        <div class="screen">
+          <div class="alarm-tag"><svg><use href="#i-alarm"/></svg>Wake up</div>
+          <div class="clock">7:15 AM</div>
+          <div class="course">CS201 · Data Structures</div>
+          <div class="slot">
+            <span class="pill">Lab</span>
+            <span>Building C · Lab C3</span>
+            <span>Sun · 9:00–10:30 AM</span>
+          </div>
+          <p class="slot-note">Your first class starts 9:00 AM. Leave by 8:15 AM (45 min drive).</p>
+          <div class="alarm-btns"><span>Snooze 5 min</span><span>I'm up</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="download">
+    <div class="sec-head">
+      <div class="eyebrow" style="color:var(--brand)">Download</div>
+      <h2>Get MiGPA on every device you use</h2>
+      <p>Pick your device. Each version has the same alarms, GPA and attendance tracking.</p>
+    </div>
+    <div class="downloads" id="downloads"></div>
+  </section>
+
+  <section id="features">
+    <div class="sec-head">
+      <div class="eyebrow" style="color:var(--brand)">What it does</div>
+      <h2>Built around how MIU actually works</h2>
+    </div>
+    <div class="features">
+      <article class="feat">
+        <div class="fig">25%</div>
+        <h3>Attendance you can trust</h3>
+        <p>After each class it asks: Attended, Missed or Cancelled. You always know how close you are to the absence limit.</p>
+        <div class="meter" aria-hidden="true"><i></i><b></b></div>
+        <div class="meter-cap"><span>MA202 · 3 of 26 missed (12%)</span><span>Limit 25%</span></div>
+      </article>
+      <article class="feat">
+        <div class="fig">3.40</div>
+        <h3>GPA with a goal</h3>
+        <p>Grades and credit hours come in by themselves. Set a target and see the grade you need in each course to reach it.</p>
+      </article>
+      <article class="feat">
+        <div class="fig">10 min</div>
+        <h3>Alarms for every lecture and lab</h3>
+        <p>A full-screen alarm before each class shows the room, the start time and whether it's a lecture or a lab.</p>
+      </article>
+      <article class="feat">
+        <div class="fig">7:15</div>
+        <h3>A wake-up time worked out for you</h3>
+        <p>Built from your first class, your drive and your sleep goal, with a bedtime reminder the night before.</p>
+        <div class="math">9:00 class − 45 min drive − 60 min ready = <strong>wake 7:15</strong>. In bed by <strong>11:15 PM</strong> for 8 h.</div>
+      </article>
+      <article class="feat">
+        <div class="fig">6</div>
+        <h3>Alarm tones, up to very loud</h3>
+        <p>Choose from Blast, Siren, Digital, Radar, Bell and Rise, set the volume, and switch on maximum loudness for heavy sleepers.</p>
+      </article>
+      <article class="feat">
+        <div class="fig">0</div>
+        <h3>Things to type in</h3>
+        <p>Assignments and quizzes from Moodle, and your timetable, rooms and payments from the portal, all show up automatically.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="trust">
+      <div><h3>Your password stays yours</h3><p>You sign in on MIU's own pages. MiGPA never sees or saves your portal or Moodle password.</p></div>
+      <div><h3>School accounts only</h3><p>Sign in with your @miuegypt.edu.eg Google account.</p></div>
+      <div><h3>Made by a student</h3><p>MiGPA is an independent student project. It is not an official Misr International University app.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 MiGPA</span>
+    <span>Not affiliated with Misr International University.</span>
+  </footer>
+</main>
+
+<script>
+/* Put each download link here when that version is built. An empty link shows "Coming soon". */
+const LINKS = {
+  android: "",  // e.g. the .apk from an EAS build, or a Google Play link
+  ios: "",      // App Store or TestFlight link
+  windows: "",  // .exe installer
+  mac: ""       // .dmg installer
+};
+
+const PLATFORMS = [
+  { id: "android", name: "Android", icon: "i-android", how: "Install the app file straight from this page.", req: "Android 8 or newer", label: "Download for Android" },
+  { id: "ios", name: "iPhone", icon: "i-apple", how: "Get it from the App Store.", req: "iOS 16 or newer", label: "Open in App Store" },
+  { id: "windows", name: "Windows", icon: "i-windows", how: "A normal installer. Alarms ring even when the app is closed.", req: "Windows 10 or 11", label: "Download for Windows" },
+  { id: "mac", name: "Mac", icon: "i-mac", how: "Drag MiGPA into Applications. Alarms ring even when the app is closed.", req: "macOS 12 or newer", label: "Download for Mac" }
+];
+
+function detect() {
+  const ua = navigator.userAgent || "";
+  if (/android/i.test(ua)) return "android";
+  if (/iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "ios";
+  if (/windows/i.test(ua)) return "windows";
+  if (/macintosh|mac os x/i.test(ua)) return "mac";
+  return "";
+}
+
+const mine = detect();
+const grid = document.getElementById("downloads");
+const order = mine ? [PLATFORMS.find(p => p.id === mine), ...PLATFORMS.filter(p => p.id !== mine)] : PLATFORMS;
+
+for (const p of order) {
+  const url = LINKS[p.id];
+  const card = document.createElement("article");
+  card.className = "dl" + (p.id === mine ? " mine" : "");
+  const chip = p.id === mine ? '<span class="chip you">Your device</span>' : url ? '<span class="chip ready">Available</span>' : '<span class="chip">Coming soon</span>';
+  card.innerHTML =
+    '<div class="dl-top"><span class="dl-icon"><svg><use href="#' + p.icon + '"/></svg></span>' + chip + '</div>' +
+    '<h3>' + p.name + '</h3><p class="how">' + p.how + '</p>' +
+    (url
+      ? '<a class="btn btn-dl" href="' + url + '" rel="noopener"><svg><use href="#i-down"/></svg>' + p.label + '</a>'
+      : '<span class="btn btn-dl" aria-disabled="true">Coming soon</span>') +
+    '<p class="req">' + p.req + '</p>';
+  grid.appendChild(card);
+}
+
+if (mine) {
+  const p = PLATFORMS.find(x => x.id === mine);
+  const heroBtn = document.getElementById("hero-btn");
+  if (LINKS[mine]) { heroBtn.href = LINKS[mine]; heroBtn.querySelector("span").textContent = p.label; }
+  else document.getElementById("hero-note").textContent = "MiGPA for " + p.name + " is coming soon. Free on Android, iPhone, Windows and Mac.";
+}
+</script>
+</body></html>
