@@ -1,0 +1,168 @@
+﻿<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a href="#/">Home</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a href="#">Advising Preview</a>
+        </li>
+    </ul>
+
+</div>
+<h3 class="page-title"> Welcome To Student Portal </h3>
+
+
+<div class="portlet light portlet-fit portlet-datatable bordered">
+
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-graduation-cap font-green"></i>
+            <span class="caption-subject font-green sbold uppercase">Advising Preview</span>
+        </div>
+        <div class="tools">
+
+        </div>
+    </div>
+
+    <div class="box box-default color-palette-box" ng-init="GetStudentData()">
+        <div class="box-header with-border">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box-header with-border">
+
+                    </div>
+                    <div style="width: 100%; float: left; padding-bottom: 5px; padding-top: 5px; padding-left: 5px"
+                         align="left">
+                        <div class="portlet box red">
+                            <div class="portlet-title">
+                                <div class="caption">
+                                    Student Data
+                                </div>
+                            </div>
+                            <div class="portlet-body">
+                                <div>
+                                    <div class="row" style="padding-top:1%"></div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class=" form-group">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label" style="font-weight:bold">Student Code :</label>
+                                                </div>
+                                                <div class="col-sm-3" style="text-align:left">
+                                                    <label class="control-label"> {{student.StudentCode}}</label>
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    <label class=" control-label" style="font-weight:bold">Student Name :</label>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <label class="control-label"> {{student.StudentENName}}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding-top:1%"></div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class=" form-group">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label" style="font-weight:bold">Student Faculty :</label>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <label class="control-label"> {{student.FacultyName}}</label>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding-top:1%"></div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class=" form-group">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label" style="font-weight:bold">Student Status :</label>
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    <label class="control-label"> {{student.AcadmicStatusName}}</label>
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    <label class="control-label" style="font-weight:bold">Remaining Courses :</label>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">{{student.curriculum.CourseNoToGraduate-student.NumberCoursesTaken}}/{{student.curriculum.CourseNoToGraduate}}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding-top:1%"></div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class=" form-group">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label" style="font-weight:bold">Total Advised Courses :</label>
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    <label class="control-label">{{student.CurrentCourses}}/{{student.CourseCount}}</label>
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    <label class="control-label" style="font-weight:bold">Remaining EHRS :</label>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">{{student.curriculum.EHRS_Graduate-student.EHRS}}/{{student.curriculum.EHRS_Graduate}}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" ng-show="student.RegisteredCourses.length > 0">
+                <div class="col-md-12 col-sm-12">
+                    <div class="portlet box red">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                Registered Courses
+                            </div>
+                        </div>
+                        <div class="portlet-body">
+                            <div class="dataTable_wrapper table-responsive">
+                                <table class="table table-striped table-bordered table-hover" style="border:solid 1px;">
+                                    <thead>
+                                        <tr class="odd gradeX" style="background-color:lightgray;font-weight:bold;">
+                                            <th>Courses</th>
+                                            <th ng-repeat="section in student.RegisteredCourses  | unique1:'DayName' | orderBy:'DayNumber'">{{section.DayName}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="x in student.RegisteredCourses | unique:'name' ">
+                                            <td style="font-weight:bold">{{x.name}}</td>
+                                            <td ng-repeat="th in student.RegisteredCourses | unique1:'DayName' | orderBy:'DayNumber'">
+                                                <div ng-repeat="course in student.RegisteredCourses">
+                                                    <div ng-repeat="section in course.Sections">
+                                                        <div ng-repeat="schedule in section.SectionSchedule">
+                                                            <div ng-show="course.name==x.name && schedule.DayName==th.DayName">
+                                                                <div style="font-size:10pt; font-weight:bold">{{section.SectionCode+ ' ('+section.LectureType+')'}}</div>
+                                                                <div style="font-size:8pt"> {{schedule.timeString}}</div>
+                                                                <div style="font-size:8pt">{{section.InstructorName}}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,86 @@
+﻿
+<div class="portlet light portlet-fit portlet-datatable bordered">
+
+
+    <div class="box-header with-border" ng-init="GetMidTermExamSchedule();">
+        <div class="row">
+            <div class="col-md-12">
+                <div ng-show="!showMidTermExamSchedulelink && BlockedMidTermExamSchedule==null">
+                    <div class="alert alert-danger">
+                        <h1>No Active Schedule.</h1>
+                    </div>
+                </div>
+                <div class="dataTable_wrapper" ng-show="showMidTermExamSchedulelink == false && BlockedMidTermExamSchedule!=null">
+                    <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                        <thead>
+                            <tr>
+                                <th>Block Type</th>
+                                <th>reason</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="odd gradeX" ng-repeat="block in BlockedMidTermExamSchedule">
+                                <td>{{ block.Block}}</td>
+                                <td>{{ block.Reason}}</td>
+
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div ng-show="showMidTermExamSchedulelink == true" style="width: 100%; float: left; padding-bottom: 5px; padding-top: 5px; padding-left: 5px"
+                     align="left">
+                    <div style="width: 100%; float: left; padding-bottom: 5px; padding-top: 5px; padding-left: 5px"
+                         align="left">
+                        <div class="note note-success ng-scope">In order to view your schedule click "Download Schedule"</div>
+                        <div class="portlet box red">
+                            <div class="portlet-title">
+                                <div class="caption">
+                                    Mid Term Exam Schedule
+                                </div>
+                                <div class="actions">
+                                    <div style="text-align:center">
+                                        <button ng-click="DownloadMidTermExamSchedulePdf();" class="btn btn-default btn-sm"><i class="fa fa-download"></i> Download Schedule</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="portlet-body" ng-show="showMidTermExamSchedulelink == true">
+                                <div class="dataTable_wrapper table-responsive">
+                                    <table class="table table-striped table-bordered table-hover" style="border:solid 1px;">
+                                        <thead>
+                                            <tr class="odd gradeX" style="background-color:lightgray;font-weight:bold;">
+                                                <th>Day</th>
+                                                <th>Date</th>
+                                                <th>Duration</th>
+                                                <th>Course</th>
+                                                <th>Section</th>
+                                                <th>Instructor</th>
+                                                <th>Room</th>
+                                                <!--<th ng-repeat="studentSchedule in StudentMidTermSchedule | unique:'DayName'">{{studentSchedule.DayName}}</th>-->
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="entity in StudentMidTermSchedule">
+                                                <td>{{entity.DayName}}</td>
+                                                <td>{{entity.Time | date:'dd/MM/yyyy'}}</td>
+                                                <td>{{entity.Duration}}</td>
+                                                <td>{{entity.CourseCode}}</td>
+                                                <td>{{entity.SectionCode}}</td>
+                                                <td>{{entity.InstructorName}}</td>
+                                                <td>{{entity.PlaceName}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+</div>

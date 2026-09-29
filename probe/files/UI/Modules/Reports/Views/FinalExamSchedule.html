@@ -1,0 +1,103 @@
+﻿
+<div class="portlet light portlet-fit portlet-datatable bordered">
+
+    <div class="box-header with-border" ng-init="GetFinalExamSchedule();">
+        <div class="row">
+            <div class="col-md-12">
+                <div ng-show="!showFinalExamSchedulelink && BlockedFinalExamSchedule==null">
+                    <div class="alert alert-danger">
+                        <h1>No Active Schedule.</h1>
+                    </div>
+                </div>
+
+                <div ng-bind="ErrorMessage" ng-show="ShowErrorMessage" ng-bind-html="Notification" />
+                <div class="dataTable_wrapper" ng-show="showFinalExamSchedulelink == false && BlockedFinalExamSchedule!=null">
+                    <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                        <thead>
+                            <tr>
+                                <th>Block Type</th>
+                                <th>reason</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="odd gradeX" ng-repeat="block in BlockedFinalExamSchedule">
+                                <td>{{ block.Block}}</td>
+                                <td>{{ block.Reason}}</td>
+
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div ng-show="showFinalExamSchedulelink == true" style="width: 100%; float: left; padding-bottom: 5px; padding-top: 5px; padding-left: 5px"
+                     align="left">
+                    <div style="width: 100%; float: left; padding-bottom: 5px; padding-top: 5px; padding-left: 5px"
+                         align="left">
+                        <!--<div class="note note-success ng-scope">
+                            Duration of online quizzes for all courses is 1 hour, from 09:00 am to 05:30 pm, as per your schedule.
+                            <br />
+                            Submission of researches starts May 21st.
+                            <br />
+                            The due date of research submission will start 06:00 pm to 10:00 pm, according to your schedule.
+                        </div>-->
+                        
+                        <div class="note note-success ng-scope">
+                            All online quizzes from 10:00 am to 11:00 am.
+                            <br />
+                            All due dates submission will be from 08:00 pm to 10:00 pm.
+                            <br />
+                            All practical exams will be from 12:00 pm to 01:00 pm.
+                        </div>
+
+                        <div class="note note-success ng-scope">In order to view your schedule click "Download Schedule"</div>
+                        <div class="portlet box red">
+                            <div class="portlet-title">
+                                <div class="caption">
+                                    Final Assessment
+                                </div>
+                                <div class="actions">
+                                    <div style="text-align:center">
+                                        <button ng-click="DownloadFinalExamSchedulePdf()" class="btn btn-default btn-sm"><i class="fa fa-download"></i> Download Schedule</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="portlet-body" ng-show="showFinalExamSchedulelink == true">
+                                <div class="dataTable_wrapper table-responsive">
+                                    <table class="table table-striped table-bordered table-hover" style="border:solid 1px;">
+                                        <thead>
+                                            <tr class="odd gradeX" style="background-color:lightgray;font-weight:bold;">
+                                                <th>Day</th>
+                                                <th>Date</th>
+                                                <th>Duration</th>
+                                                <th>Course</th>
+                                                <th>Section</th>
+                                                <th>Instructor</th>
+                                                <th>Room</th>
+                                                <!--<th ng-repeat="studentSchedule in StudentMidTermSchedule | unique:'DayName'">{{studentSchedule.DayName}}</th>-->
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="entity in StudentFinalSchedule">
+                                                <td>{{entity.DayName}}</td>
+                                                <td>{{entity.Time | date:'dd/MM/yyyy'}}</td>
+                                                <td>{{entity.Duration}}</td>
+                                                <td>{{entity.CourseCode}}</td>
+                                                <td>{{entity.SectionCode}}</td>
+                                                <td>{{entity.InstructorName}}</td>
+                                                <td>{{entity.PlaceName}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+</div>

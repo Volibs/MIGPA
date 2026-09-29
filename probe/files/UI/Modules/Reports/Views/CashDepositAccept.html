@@ -1,0 +1,70 @@
+﻿<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a href="#/">Home</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a href="#">Faculty Cash Deposit</a>
+        </li>
+    </ul>
+
+</div>
+
+<h3 class="page-title"> Welcome To Student Portal </h3>
+
+<div class="portlet light portlet-fit portlet-datatable bordered" ng-init="GetNotification(1); ShowNotification = true">
+
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-money font-green"></i>
+            <span class="caption-subject font-green sbold uppercase">Faculty Cash Deposit</span>
+        </div>
+        <div class="tools">
+
+        </div>
+    </div>
+    
+    <div class="box-header with-border">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div style="width: 100%; float: left; padding-bottom: 5px; padding-top: 5px; padding-left: 5px"
+                     align="left">
+
+                    <div class="portlet box red">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <label> Notification </label>
+                            </div>
+                        </div>
+                        <div class="portlet-body">
+                            <div class="row" style="align-content:center">
+                                <div ng-show="ShowNotification" ng-bind-html="Notification | trustAsHtml" />
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 text-center">
+                                    <button ng-click="AcceptNotification('CashDepositPrint');" ng-show="ShowAcceptButton" class="btn green pull-right"><i class="fa fa-check"></i> {{WizardButtonText}} </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="box-footer">
+        <div class="form-group">
+            <div class="col-sm-10 pull-right">
+
+                <button ng-click="DownloadCashDepositPdf('1')" ng-show="ShowDownloadButtons" class="btn btn-info pull-right">Download Cash Deposit HSBC</button>
+                <button ng-click="DownloadCashDepositPdf('2')" ng-show="ShowDownloadButtons" class="btn btn-info pull-right">Download Cash Deposit EDBE</button>
+            </div>
+            <!--<div class="col-sm-2 pull-right">
+                <button ng-click="GetPersonSaleAmount()" class="btn btn-info pull-right">Show</button>
+            </div>-->
+        </div>
+    </div>
+</div>
+
+

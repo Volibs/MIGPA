@@ -1,0 +1,16 @@
+https://cdnjs.cloudflare.com/ajax/libs/lodash.js/2.4.1/lodash.js
+/UI/angular_files/Scripts/ngDialog.min.js
+/UI/angular_files/Scripts/ng-table.js
+/UI/angular_files/Scripts/loading-bar.js
+/UI/angular_files/Scripts/toaster.min.js
+https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/1.1.0/toaster.min.js
+js/main.js?v=-6
+/UI/scripts/Services/authInterceptorService.js?v=0
+/UI/scripts/authservices.js?v=0
+UI/angular_files/app.js
+js/directives.js?v=0
+UI/Modules/Default/controllers.js?v=0
+UI/Modules/Student/Scripts/studentFactory.js?v=0
+js/controllers/sideBarController.js?v=0
+assets/components-form-tools-2.min.js
+assets/uploadFile.js

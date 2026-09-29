@@ -1,0 +1,67 @@
+﻿
+<div class="portlet light portlet-fit portlet-datatable bordered">
+
+    <div class="box box-default color-palette-box">
+        <div class="box-header with-border">
+            <div class="row">
+                <div class="col-md-12">
+                    <div style="width: 100%; float: left; padding-bottom: 5px; padding-top: 5px; padding-left: 5px"
+                         align="left">
+                        <div class="portlet box red">
+
+                            <div class="portlet-title">
+                                <div class="caption">
+                                    Attendance
+                                </div>
+                                <div class="tools">
+
+                                </div>
+                            </div>
+                            <div class="portlet-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label ng-show="Attendances == ''" class="control-label" style="font-weight:bold">No data to show</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="dataTable_wrapper table-responsive" ng-hide="Attendances == ''">
+                                        <table class="table table-striped table-bordered table-hover" style="border:solid 1px;" ng-init="GetAttendance();">
+                                            <thead>
+                                                <tr class="odd gradeX" style="background-color:lightgray;font-weight:bold;">
+                                                    <th>Course</th>
+                                                    <th>Subject</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="odd gradeX" ng-repeat="attendance in Attendances">
+                                                    <td>{{ attendance.name }}</td>
+                                                    <td>{{ attendance.Subject_Name }}</td>
+                                                    <td>{{ attendance.AttendStatus }}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <!--<div class="col-md-12">
+                            <label class="control-label" style="font-weight:bold">
+                                ***Please note that attendance will be taken till the last day of classes –May 18th ,2017
+                            </label>
+                            <label class="control-label" style="font-weight:bold">
+                                Another drop sheet will be issued from May16 th   / May 18th   2017
+                            </label>
+
+
+</div>-->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

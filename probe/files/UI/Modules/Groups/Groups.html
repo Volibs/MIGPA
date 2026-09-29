@@ -1,0 +1,544 @@
+﻿<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a href="#/">Home</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a href="#">Advising Modules</a>
+        </li>
+    </ul>
+
+</div>
+<h3 class="page-title"> Welcome To Student Portal </h3>
+
+<div class="portlet light portlet-fit portlet-datatable bordered">
+
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-graduation-cap font-green"></i>
+            <span class="caption-subject font-green sbold uppercase">Modules</span>
+        </div>
+        <div class="tools">
+
+        </div>
+    </div>
+
+    <div class="box box-default color-palette-box" ng-init="GetStudentData()">
+        <div class="box-header with-border">
+
+            <!--Student Data-->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box-header with-border">
+
+                    </div>
+                    <div style="width: 100%; float: left; padding-bottom: 5px; padding-top: 5px; padding-left: 5px"
+                         align="left">
+                        <div class="portlet box red">
+                            <div class="portlet-title">
+                                <div class="caption">
+                                    Student Data
+                                </div>
+                            </div>
+                            <div class="portlet-body" id="divStudentData">
+                                <div>
+                                    <div class="row" style="padding-top:1%"></div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class=" form-group">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label" style="font-weight:bold">Student Code :</label>
+                                                </div>
+                                                <div class="col-sm-3" style="text-align:left">
+                                                    <label class="control-label"> {{student.StudentCode}}</label>
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    <label class=" control-label" style="font-weight:bold">Student Name :</label>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <label class="control-label"> {{student.StudentENName}}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding-top:1%"></div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class=" form-group">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label" style="font-weight:bold">Student Faculty :</label>
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    <label class="control-label"> {{student.FacultyName}}</label>
+                                                </div>
+                                               
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding-top:1%"></div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class=" form-group">
+                                              
+                                                <div class="col-sm-2">
+                                                    <label class="control-label" style="font-weight:bold">Remaining Courses :</label>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">{{student.curriculum.CourseNoToGraduate-student.NumberCoursesTaken}}/{{student.curriculum.CourseNoToGraduate}}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding-top:1%"></div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class=" form-group">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label" style="font-weight:bold">Total Advised Courses :</label>
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    <label class="control-label">{{student.CurrentCourses}}/{{student.CourseCount}}</label>
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    <label class="control-label" style="font-weight:bold">Remaining EHRS :</label>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">{{student.curriculum.EHRS_Graduate-student.EHRS}}/{{student.curriculum.EHRS_Graduate}}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding-top:1%"></div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div style="text-align: right; margin-bottom: 5px;">
+                                                <button ng-click="BackToHome()" class="btn btn-info btn green">Home</button>
+                                                <button ng-click="DownloadReqSheet()" class="btn btn-info btn green">Download Requirement Sheet</button>
+                                                <button type="button" class="btn btn-info btn green"
+                                                        ng-dialog="secondDialogId">
+                                                    View Logger
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div style="text-align: right;" ng-class="{hideCustom: showBkBtn != 1, showCustom: showBkBtn == 1}">
+                                                <button type="button" class="btn btn-info btn green" ng-click="BackToSavedGroup()">Back To Saved Group</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Selected Group-->
+            <div class="row" ng-show="switchGroup == 0">
+                <div class="col-md-12" ng-show="student.RegisteredCourses.length > 0" ng-class="{showCustom: isSaved == 1, hideCustom: isSaved == 0}">
+                    <div class="box-header with-border">
+
+                    </div>
+                    <div style="width: 100%; float: left; padding-bottom: 5px; padding-top: 5px; padding-left: 5px"
+                         align="left">
+                        <div class="portlet box red">
+                            <div class="portlet-title">
+                                <div class="caption">
+                                    Your Selected Group: {{selectedGroup.GroupName}}
+                                </div>
+                            </div>
+                            <div class="portlet-body">
+                                <div class="dataTable_wrapper table-responsive">
+                                    <table class="table table-striped table-bordered table-hover" style="border:solid 1px;">
+                                        <thead>
+                                            <tr class="odd gradeX" style="background-color:lightgray;font-weight:bold;">
+                                                <th>Courses</th>
+                                                <th ng-repeat="section in student.RegisteredCourses  | unique1:'DayName' | orderBy:'DayNumber'">{{section.DayName}}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="odd gradeX" ng-repeat="x in student.RegisteredCourses | unique:'name' ">
+                                                <td style="font-weight:bold">{{x.name}} <span ng-show="x.IsPassFailCourse==1"> (P/F) </span> </td>
+                                                <td ng-repeat="th in student.RegisteredCourses | unique1:'DayName' | orderBy:'DayNumber'">
+                                                    <div ng-repeat="course in student.RegisteredCourses">
+                                                        <div ng-repeat="section in course.Sections">
+                                                            <div ng-repeat="schedule in section.SectionSchedule">
+                                                                <div ng-show="course.name==x.name && schedule.DayName==th.DayName">
+                                                                    <div style="font-size:10pt; font-weight:bold">{{section.SectionCode+ ' ('+section.LectureType+')'}}</div>
+                                                                    <div style="font-size:8pt"> {{schedule.timeString}}</div>
+                                                                    <div style="font-size:8pt">{{schedule.InstructorName}}</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div style="text-align:right" ng-show="student.HasPassFailCourses==0">
+                                    <button class="btn btn-info btn green" ng-click="GetStudentGroups()">Switch Group</button>
+
+                                    <button type="button" class="btn btn-info btn green" ng-click="SwitchElectives()"
+                                            ng-dialog="firstDialogId"
+                                            ng-dialog-data="{{selectedGroup}}">
+                                        Switch Courses
+                                    </button>
+                                    <!--<button class="btn btn-danger" ng-click="DeleteSelectedGroup()">Remove {{selectedGroup.GroupName}}</button>-->
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Groups-->
+            <div class="row" ng-show="switchGroup == 1">
+                <div class="col-md-12" ng-show="Groups.length != 0" ng-class="{showCustom: isSaved == 0, hideCustom: isSaved == 1}">
+                    <div class="box-header with-border">
+
+                    </div>
+                    <div class="portlet box red">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                Please select one of the following modules:
+                            </div>
+                            <div class="actions">
+                                <button type="button" class="btn btn-default btn-sm" ng-click="ReloadGroups()"><i class="fa fa-refresh"></i> Reload Groups</button>
+                            </div>
+                        </div>
+                        <div class="portlet-body">
+
+                            <div ng-repeat="group in Groups">
+                                <div class="portlet box red">
+                                    <div class="portlet-title">
+                                        <div class="caption">
+                                            {{group.GroupName}}
+                                        </div>
+                                    </div>
+                                    <div class="portlet-body">
+                                        <table class="table table-striped table-bordered table-hover table-checkable order-column" style="border:solid 1px;">
+                                            <thead>
+                                                <tr class="odd gradeX" style="background-color:lightgray;font-weight:bold;">
+                                                    <th>Courses</th>
+                                                    <th ng-repeat="section in group.Courses | unique1:'DayName' | orderBy:'DayNumber'">{{section.DayName}}</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="odd gradeX" ng-repeat="x in group.Courses | unique:'name' ">
+                                                    <td style="width: 30%; text-align: left; padding-left: 1%;font-weight:bold">{{x.name}} (CHrs: {{x.creditHours}})</td>
+                                                    <td ng-repeat="th in group.Courses  | unique1:'DayName' | orderBy:'DayNumber'">
+                                                        <div ng-repeat="course in group.Courses">
+                                                            <div ng-repeat="section in course.Sections">
+                                                                <div ng-repeat="schedule in section.SectionSchedule">
+                                                                    <div ng-show="course.name==x.name && schedule.DayName==th.DayName">
+                                                                        <div style="font-size:10pt; font-weight:bold">{{section.SectionCode+ ' ('+section.LectureType+')'}}</div>
+                                                                        <div style="font-size:8pt"> {{schedule.timeString}}</div>
+                                                                        <div style="font-size:8pt">{{schedule.InstructorName}}</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+                                        <div align="center" style="margin-top: -15px; margin-bottom: 17px; padding-bottom: 6px; ">
+
+                                            <button type="button" class="btn btn-info btn green" ng-click="GetSelectedGroup(group)"
+                                                    ng-dialog="firstDialogId"
+                                                    ng-dialog-data="{{selectedGroup}}">
+                                                Select {{group.GroupName}}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--No Groups Message-->
+            <div class="row" ng-show="Groups.length == 0" ng-class="{showCustom: isSaved == 0, hideCustom: isSaved == 1}">
+                <div class="col-md-12">
+                    <div class="box-header with-border">
+
+                    </div>
+                    <div style="width: 100%; float: left; padding-bottom: 5px; padding-top: 5px; padding-left: 5px"
+                         align="left">
+
+                        <div class="portlet box red">
+                            <div class="portlet-title">
+                                <div class="caption">
+                                    Please select one of the following modules:
+                                </div>
+                            </div>
+
+                            <div class="portlet-body">
+                                <div ng-show="student.selectedGroupId > 0">
+                                    <h4 style="color: darkred; font-family: 'Source Sans Pro'" class="box-warning">
+                                        Other modules are full
+                                    </h4>
+                                </div>
+                                <div ng-show="student.selectedGroupId == 0">
+                                    <h4 style="color: darkred; font-family: 'Source Sans Pro'" class="box-warning">
+                                        SORRY! There is no capacity in the groups right now. If you have any problems please send us on the following emails:
+                                    </h4>
+                                    <h4 style="color: darkred; font-family: 'Source Sans Pro'" class="box-warning" ng-show="student.FacultyId==3"> Als.advisingcenter@miuegypt.edu.eg</h4>
+                                    <h4 style="color: darkred; font-family: 'Source Sans Pro'" class="box-warning" ng-show="student.FacultyId==12"> mcm.advisingcenter@miuegypt.edu.eg</h4>
+                                    <h4 style="color: darkred; font-family: 'Source Sans Pro'" class="box-warning" ng-show="student.FacultyId==5"> bus.advisingcenter@miuegypt.edu.eg</h4>
+                                    <h4 style="color: darkred; font-family: 'Source Sans Pro'" class="box-warning" ng-show="student.FacultyId==2">
+                                        ece.advisingcenter@miuegypt.edu.eg
+                                    </h4>
+                                    <h4 style="color: darkred; font-family: 'Source Sans Pro'" class="box-warning" ng-show="student.FacultyId==20"> arc.advisingcenter@miuegypt.edu.eg</h4>
+                                    <h4 style="color: darkred; font-family: 'Source Sans Pro'" class="box-warning" ng-show="student.FacultyId==21"> csc.advisingcenter@miuegypt.edu.eg</h4>
+                                    <h4 style="color: darkred; font-family: 'Source Sans Pro'" class="box-warning" ng-show="student.FacultyId==1"> phr.advisingcenter@miuegypt.edu.eg</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Popup Screen -->
+<script type="text/ng-template" id="firstDialogId">
+
+    <!--Selected Group-->
+    <div class="ngdialog-message">
+        <div class=" form-group">
+            <h2 style="color: #bb000b">
+                <label style="font-weight:bold">Selected Group: {{selectedGroup.GroupName}}</label>
+                <button type="button" class="btn btn1 collapsed" style="width:4%" data-toggle="collapse" data-target="#groupDiv"></button>
+            </h2>
+        </div>
+
+        <div class="dataTable_wrapper table-responsive collapse" id="groupDiv">
+            <table class="table table-striped table-bordered table-hover">
+                <tr>
+                    <th>Days</th>
+                    <th ng-repeat="section in selectedGroup.Courses | unique1:'DayName' | orderBy:'DayNumber'">{{section.DayName}}</th>
+                </tr>
+                <tr ng-repeat="x in selectedGroup.Courses | unique:'name' ">
+                    <td>{{x.name}}</td>
+                    <td ng-repeat="th in selectedGroup.Courses | unique1:'DayName' | orderBy:'DayNumber'">
+                        <div ng-repeat="course in selectedGroup.Courses">
+                            <div ng-repeat="section in course.Sections">
+                                <div ng-repeat="schedule in section.SectionSchedule">
+                                    <div ng-show="course.name==x.name && schedule.DayName==th.DayName">
+                                        <div style="font-size:10pt; font-weight:bold">{{section.SectionCode+ ' ('+section.LectureType+')'}}</div>
+                                        <div style="font-size:8pt"> {{schedule.timeString}}</div>
+                                        <div style="font-size:8pt">{{schedule.InstructorName}}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!--Selected Elevtices-->
+    <div class="dataTable_wrapper table-responsive">
+        <div class=" form-group">
+            <h2 style="color: #bb000b; ">
+                Selected Courses/Sections
+            </h2>
+            <h5 ng-show="selectedElectives.length == 0">No Courses Selected</h5>
+        </div>
+        <div class="dataTable_wrapper" ng-repeat="courseversion in selectedElectives">
+            {{courseversion.SectionCode}}
+            <div>
+                <table class="table table-bordered">
+                    <tr>
+                        <th>Days</th>
+                        <th ng-repeat="section in courseversion.Sections | uniqueelec:'timeString'">{{section.timeString}}</th>
+                    </tr>
+                    <tr ng-repeat="x in courseversion.Sections  | uniqueelec:'DayName' | orderBy:'DayNumber'">
+                        <td>{{x.DayName}}</td>
+                        <td ng-repeat="th in courseversion.Sections | uniqueelec:'timeString'">
+                            <div ng-repeat="section in courseversion.Sections">
+
+                                <div ng-repeat="schedule in section.SectionSchedule">
+                                    <div ng-show="schedule.timeString==th.timeString && schedule.DayName==x.DayName">
+                                        {{section.SectionCode+ ' ('+section.LectureType+')'}}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+                <div style="text-align: right">
+                    <button class="btn btn-info btn green" style="margin-top: -30px;" ng-click="DeleteFromList(courseversion)">Remove</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Save - Close Btns-->
+    <div style="text-align:center">
+        <h3 style="color: cornflowerblue; font-weight: bold" ng-show="CheckCoursesCount();">Your advising has been completed.</h3>
+        <button class="btn btn-info btn green" ng-click="SaveStudentData()" ng-show="CheckCoursesCount()">Save</button>
+        <button class="btn btn-info btn green" ng-click="CloseNgDialog(true)">Close</button>
+    </div>
+
+    <!--All Available Electives-->
+    <div class="dataTable_wrapper table-responsive" ng-show="!CheckCoursesCount()">
+        <div class=" form-group">
+            <h2 style="color: #bb000b">
+                Please Select One of The Following Courses Then Click Save
+            </h2>
+            <!--<h5>Please Select One of The Following Courses Then Click Save</h5>-->
+        </div>
+        <div class="dataTable_wrapper" ng-repeat="distinctcourse in selectedGroup.Electives | unique:'user_name'" ng-show="CheckElectives(distinctcourse)">
+            <button type="button" class="btn btn1 collapsed" data-toggle="collapse" data-target="#{{distinctcourse.user_name.replace('.', '').replace('**', '')}}{{distinctcourse.ID}}">
+                {{distinctcourse.name}}  (CHrs: {{distinctcourse.creditHours}})
+            </button>
+            <div id="{{distinctcourse.user_name.replace('.', '').replace('**', '')}}{{distinctcourse.ID}}" class="collapse">
+                <div class="dataTable_wrapper" ng-repeat="courseversion in selectedGroup.Electives | filter:distinctcourse.name | orderBy:'SectionCode'">
+                    <div>
+                        <h2 style=" color green"> </h2>
+                        <button type="button" class="btn btn1 collapsed" data-toggle="collapse" data-target="#{{courseversion.tableId}}">
+                            {{courseversion.SectionCode}}
+                        </button>
+
+                        <div id="{{courseversion.tableId}}" class="collapse">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th>Days</th>
+                                    <th ng-repeat="section in courseversion.Sections | uniqueelec:'timeString'">{{section.timeString}}</th>
+                                </tr>
+                                <tr ng-repeat="x in courseversion.Sections  | uniqueelec:'DayName' | orderBy:'DayNumber'">
+                                    <td>{{x.DayName}}</td>
+                                    <td ng-repeat="th in courseversion.Sections | uniqueelec:'timeString'">
+                                        <div ng-repeat="section in courseversion.Sections">
+
+                                            <div ng-repeat="schedule in section.SectionSchedule">
+                                                <div ng-show="schedule.timeString==th.timeString && schedule.DayName==x.DayName">
+                                                    {{section.SectionCode+ ' ('+section.LectureType+')'}}
+                                                    {{schedule.InstructorName}}
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div style="text-align: right">
+                                <button class="btn btn-info btn green" style="margin-top: -30px;" ng-click="SelectElectiveCourse(courseversion)">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="height:5px;"></div>
+        </div>
+    </div>
+
+    <!--Close Btns-->
+    <div style="text-align:center">
+        <button class="btn btn-info btn green" ng-click="CloseNgDialog(true)" ng-show="!CheckCoursesCount();">Close</button>
+    </div>
+
+</script>
+
+<!-- Popup Screen - Loggers -->
+<script type="text/ng-template" id="secondDialogId">
+    <div class="dataTable_wrapper" ng-init="GetStudentLoggers()">
+        <div class=" form-group">
+            <h2 style="color: #bb000b">
+                <label style="font-weight:bold">Action Logger</label>
+            </h2>
+        </div>
+        <div class="dataTable_wrapper table-responsive">
+            <table ng-table="loggersTable" class="table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>
+                            <div style="text-align:center;">Action Message</div>
+                        </th>
+                        <th>
+                            <div style="text-align:center;">Action Date</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="x in dataListed">
+                        <td>{{x.Action}}</td>
+                        <td>{{x.ActionDate}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!--Close Btns-->
+    <div style="text-align:center">
+        <button class="btn btn-info btn green" ng-click="closeThisDialog()">Close</button>
+    </div>
+</script>
+
+<!--Custom Styles-->
+<style type="text/css">
+    .selected {
+        background-color: lightblue;
+    }
+
+    .myClass {
+        visibility: hidden;
+    }
+
+    .deSelected {
+        background-color: none;
+    }
+
+    .showCustom {
+        visibility: visible;
+    }
+
+    .hideCustom {
+        visibility: hidden;
+        display: none;
+    }
+
+    .btn1:after {
+        font-family: "Glyphicons Halflings";
+        content: "\e114";
+        float: right;
+        margin-left: 15px;
+    }
+
+    .btn1.collapsed:after {
+        content: "\e080";
+    }
+
+    .show-div {
+        display: block;
+    }
+
+    .Hide-div {
+        display: none;
+    }
+
+    fieldset.scheduler-border {
+        border: 1px groove #ddd !important;
+        padding: 0 1.4em 1.4em 1.4em !important;
+        margin: 0 0 1.5em 0 !important;
+        -webkit-box-shadow: 0px 0px 0px 0px #000;
+        box-shadow: 0px 0px 0px 0px #000;
+    }
+</style>

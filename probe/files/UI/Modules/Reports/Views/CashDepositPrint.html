@@ -1,0 +1,204 @@
+﻿<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a href="#/">Home</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a href="#">Cash Deposit</a>
+        </li>
+    </ul>
+
+</div>
+<h3 class="page-title"> Student Portal </h3>
+<div class="portlet light portlet-fit portlet-datatable bordered" ng-init="CustomizeCashDepositScreen();">
+
+    <h3 ng-show="Screen.ErrorMessage.length > 0" class="text-red">Blocked :</h3>
+    <h4 ng-show="Screen.ErrorMessage.length > 0">{{Screen.ErrorMessage}}</h4>
+
+    <div ng-show="Screen.ShowRight">
+        <div class="portlet light portlet-fit portlet-datatable bordered" ng-app="myApp">
+            <div class="portlet-title">
+                <div class="caption">
+                    <i class="fa fa-money font-green"></i>
+                    <span class="caption-subject font-green sbold uppercase">Print Bank Deposit</span>
+                </div>
+                <div class="tools">
+
+                </div>
+            </div>
+            <div>
+                <div class="note note-success ng-scope">
+                    **It is ABSOLUTELY FORBIDDEN to transfer any amount of money from inside or from outside Egypt to the accounts of the two banks. Any money transfer will not be accepted and parents or the transfer will bear any subsequent adverse consequences.
+                </div>
+            </div>
+            <br />
+            <div class="portlet box red">
+                <div class="portlet-title">
+                    <div class="caption">
+                        Useful Links
+                    </div>
+                    <div class="actions">
+                        <div style="text-align:center">
+
+                        </div>
+                    </div>
+                </div><div class="portlet-body">
+                    <div>
+                        <div>
+                            <img src="/ui/angular_files/images/small-arrow.png" />
+                            <a href="http://www.hsbc.com.eg/1/2/ALL_SITE_PAGES/ways-to-bank-with-us/branch-locations"
+                               style="font-weight: bold; font-size: 11pt" target="_blank">HSBC Branches</a>
+                        </div>
+                        <div>
+                            <img src="/ui/angular_files/images/small-arrow.png" />
+                            <a href="http://www.edbebank.com/AR/Pages/Branches.aspx" style="font-weight: bold"
+                               target="_blank">EDBE Branches</a>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="/ui/angular_files/images/small-arrow.png" />
+                        <a href="{{downloadUrl}}/UI/Modules/Reports/UserManual/User_manual_in_english.doc" download="User_manual_in_english.doc" style="font-weight: bold">User Manual in English</a>
+                    </div>
+                    <div>
+                        <img src="/ui/angular_files/images/small-arrow.png" style="vertical-align: middle" />
+                        <a href="{{downloadUrl}}/UI/Modules/Reports/UserManual/User_manual_in_arabic.doc" download="User_manual_in_arabic.doc" style="font-weight: bold">User Manual in Arabic</a>
+                    </div>
+                </div>
+            </div>
+
+            <hr />
+            <div id="error" style="width: 100%; float: left">
+                {{Screen.ErrorMessage}}
+            </div>
+
+            <div class="portlet box red">
+                <div class="portlet-title">
+                    <div class="caption">
+                        Choose the bank
+                    </div>
+                    <div class="actions">
+                        <div style="text-align:center">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="row">
+                        <label class="col-sm-2 control-label">Bank name : </label>
+                        <div class="col-sm-8">
+                            <select ng-model="CashDeposit.BankId" name="Banks" class="form-control" ng-init="GetBanks();" ng-change="BankChanged();">
+                                <option selected="selected" value="">-- Select a bank --</option>
+                                <option ng-repeat="bank in Banks" value="{{bank.Bank_ID}}">{{bank.Bank_Name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Current Due -->
+            <div id="CuurentDueDiv" ng-show="Screen.ShowCurrentDue">
+                <div class="portlet box red">
+                    <div class="portlet-title">
+                        <div class="caption">
+                            Current Due
+                        </div>
+                        <div class="actions">
+                            <div style="text-align:center">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portlet-body">
+                        <div>
+                            <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                                <thead>
+                                    <tr>
+                                        <th>Part</th>
+                                        <th>Due</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="odd gradeX" ng-repeat="oldDue in Screen.CurrentDues">
+                                        <td>{{ oldDue.Part}}</td>
+                                        <td>{{ oldDue.DueDate}}</td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="portlet box red">
+                    <div class="portlet-title">
+                        <div class="caption">
+                            Ammount to be paid
+                        </div>
+                        <div class="actions">
+                            <div style="text-align:center">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portlet-body">
+                        <div class="row">
+                            <div class="form-group">
+                                <div class="col-sm-2 control-label">
+                                    <b>Minimum Amount : </b>
+                                </div>
+                                <div class="col-sm-2">
+                                    <label class="control-label">
+                                        {{Screen.minDue}} {{Screen.lbl_minCurrency}}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <div class="col-sm-2 control-label">
+                                    <b>Maximum Amount : </b>
+                                </div>
+                                <div class="col-sm-2">
+                                    <label class="control-label">
+                                        {{Screen.maxAmount}} {{Screen.lbl_maxCurrency}}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group" ng-show="ShowStudentAmount">
+                                <div class="col-sm-2 control-label">
+                                    Amount:
+                                </div>
+                                <div class="col-sm-8">
+                                    <input type="text"
+                                           class="form-control"
+                                           name="txt_stu_ammount"
+                                           placeholder="Enter Amount"
+                                           ng-model="CashDeposit.Amount"
+                                           ng-required="true"
+                                           ng-pattern="/^\d{0,7}$/"
+                                           maxlength="7">
+                                    <span style="color:red" ng-show="myForm.txt_stu_ammount.$dirty">
+                                        <span ng-show="myForm.txt_stu_ammount.$error.required">Amount is required.</span>
+                                        <span ng-show="myForm.txt_stu_ammount.$error.pattern">Numbers only allowed.</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" ng-show="CashDeposit.BankId !=3">
+                            <button ng-click="DownloadCashDepositPdf();" ng-show="CashDeposit.BankId > 0" class="btn green pull-right"><i class="fa fa-print">
+                                </i> Print Out Bank Deposit</button>
+                        </div>
+                        <div class="row" ng-show="CashDeposit.BankId ==3">
+                            <button ng-click="InsertStudentPaymentTransaction();"
+                                    ng-show="CashDeposit.BankId ==3" class="btn btn-primary">
+                                <i class="fa fa-print"></i> Pay Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- #Current Due -->
+        </div>
+    </div>
+</div>

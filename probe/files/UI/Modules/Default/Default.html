@@ -1,0 +1,92 @@
+﻿<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a href="#/">Home</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a href="#">{{$state.current.TreeName}}</a>
+        </li>
+    </ul>
+
+</div>
+<h3 class="page-title"> Welcome To Student Portal </h3>
+<!-- END PAGE HEADER-->
+<!-- BEGIN MAIN CONTENT -->
+<div ng-controller="DefaultDataController">
+    <!--<div class="imgBanner"><img src="assets/layouts/layout/img/graduation.jpg" /></div>-->
+    <div class="portlet light portlet-fit portlet-datatable bordered">
+
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="icon-layers font-green"></i>
+                <span class="caption-subject font-green sbold uppercase">{{$state.current.data.pageTitle}}</span>
+            </div>
+            <div class="tools">
+
+            </div>
+        </div>
+        <div class="portlet-body form" ng-init="GetStudentData();">
+            <div class="row" style="padding-top:1%"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="col-sm-2">
+                        <label class="control-label" style="font-weight:bold">Student Code </label>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="control-label"> {{defStudent.StudentCode}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="padding-top:1%"></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="col-sm-2">
+                        <label class=" control-label" style="font-weight:bold">Student Name </label>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="control-label"> {{defStudent.StudentENName}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="padding-top:1%"></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="col-sm-2">
+                        <label class="control-label" style="font-weight:bold">Student Faculty </label>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="control-label"> {{defStudent.FacultyName}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--<div class="row" style="padding-top:1%"></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="col-sm-2">
+                        <label class="control-label" style="font-weight:bold">Student Status </label>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="control-label"> {{defStudent.AcadmicStatusName}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>-->
+        <div class="row" style="padding-top:1%"></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div ui-view class="fade-in-up"> </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+

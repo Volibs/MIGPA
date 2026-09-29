@@ -1,0 +1,185 @@
+﻿<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a href="#/">Home</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a href="#">Bus Cash Deposit</a>
+        </li>
+    </ul>
+</div>
+<h3 class="page-title"> Student Portal </h3>
+<div class="portlet light portlet-fit portlet-datatable bordered" ng-init="CustomizeBusCashDepositScreen();">
+    <div class="portlet light portlet-fit portlet-datatable bordered">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-money font-green"></i>
+                <span class="caption-subject font-green sbold uppercase">Print Bus Cash Deposit</span>
+            </div>
+            <div class="tools">
+
+            </div>
+        </div>
+        <br />
+        <div id="error" style="width: 100%; float: left">
+            {{Screen.ErrorMessage}}
+        </div>
+        <div class="portlet box red">
+            <div class="portlet-title">
+                <div class="caption">
+                    Bus Details
+                </div>
+                <div class="actions">
+                    <div style="text-align:center">
+
+                    </div>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div ng-show="Screen.PrintCashDepositDiv_Visible">
+                    <div class="row">
+                        <label class="col-sm-2 control-label">Select Bus Line : </label>
+                        <div class="col-sm-8">
+                            <select ng-model="BusLine.Id" ng-init="GetBusLines();" name="Banks" class="form-control" ng-change="BusLineChanged();">
+                                <option selected="selected" value="">-- Select a bus line --</option>
+                                <option ng-repeat="bus in Buses" value="{{bus.Id}}">{{bus.Name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-sm-2 control-label">Bus Fees : </label>
+                        <div class="col-sm-8">
+                            {{Screen.BusLineFeesLabel}}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-sm-2 control-label">Bus Capacity : </label>
+                        <div class="col-sm-8">
+                            {{Screen.BusCapacityLabel}}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-sm-2 control-label">Bus Description : </label>
+                        <div class="col-sm-8">
+                            {{Screen.BusDescriptionLiteral}}
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div ng-show="Screen.BusInstallment!=undefined && Screen.BusInstallment.length>0">
+                            <div style="width: 40%; float: left">
+                                <!--<div class="portlet-body">-->
+                                <div class="portlet box red">
+                                    <div class="portlet-title">
+                                        <div class="caption">
+                                            Bus Installment
+                                        </div>
+                                        <div class="actions">
+                                            <div style="text-align:center">
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="portlet-body">
+                                        <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                                            <thead>
+                                                <tr>
+                                                    <th>Part</th>
+                                                    <th>Due</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="odd gradeX" ng-repeat="admindDue in Screen.BusInstallment">
+                                                    <td>{{admindDue.Part}}</td>
+                                                    <td>{{admindDue.DueDate | date:'yyyy-MM-dd'}}</td>
+                                                    <td>
+                                                        <input type="checkbox"
+                                                               name="adminInstall_{{$index + 1}}"
+                                                               value="adminInstall_{{$index + 1}}"
+                                                               id="adminInstallment_{{$index + 1}}"
+                                                               ng-checked="admindDue.IsChecked"
+                                                               ng-disabled="admindDue.IsDisabled"
+                                                               ng-model="admindDue.IsChecked" 
+                                                               ng-change="CalculateBusAmount();"/>
+                                                    </td>
+
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    total Amount :{{totalAmount}}
+
+                    <div class="row">
+                        <label class="col-sm-2 control-label">Bank name : </label>
+                        <div class="col-sm-8">
+                            <select ng-model="BankId" name="Banks" class="form-control" ng-init="GetBanks_Bus();">
+                                <option selected="selected" value="">-- Select a bank --</option>
+                                <option ng-repeat="bank in Banks" value="{{bank.Bank_ID}}">{{bank.Bank_Name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row footer">
+
+                        <button ng-click="DownloadBusCashDepositPdf();" ng-show="BusLine.Id > 0 && BankId > 0 && BankId<3"
+                                class="btn green pull-right">
+                            <i class="fa fa-print">
+                            </i> Print Out Bank Deposit
+                        </button>
+                        <button ng-click="InsertStudentBusTransaction_NewPortal();" ng-show="BusLine.Id > 0 && BankId > 0 && BankId==3"
+                                class="btn green pull-right">
+                            <i class="fa fa-print">
+                            </i> Pay Now
+                        </button>
+
+                    </div>
+                    <!-- Amount To Pay -->
+                    <!-- #Amount To Pay -->
+                </div>
+                <div ng-show="Screen.DisablePrintCashDepositDiv_Visible" style="float: left; width: 95%; color: red" align="center">
+                    This bus reached full capacity
+                </div>
+
+                <div ng-show="Screen.DeletedSelectedBusDiv_Visible" style="float: left; width: 95%; color: red" align="center">
+                    {{Screen.DeletedSelectedBusLabel}}
+                </div>
+                <div class="row note note-success ng-scope" ng-hide="(Screen.PrintCashDepositDiv_Visible || Screen.BusLine.Id==0)||(Screen.BlockReasons.length>0) ">
+
+                    <label class="col-sm-4 control-label">You are already registered on Bus line :</label>
+                    <label class="control-label">{{Screen.BusLine.Name}}</label>
+                </div>
+                <div class="row" ng-show="Screen.BlockReasons.length > 0">
+                    <p class="note note-success ng-scope">
+                        You are blocked to complete your process please check following message to know what is your issue
+                    </p>
+                    <div class="col-sm-8">
+                        <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                            <thead>
+                                <tr>
+                                    <th>Block</th>
+                                    <th>Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="odd gradeX" ng-repeat="block in Screen.BlockReasons">
+                                    <td>{{ block.block}}</td>
+                                    <td>{{ block.reason}}</td>
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
