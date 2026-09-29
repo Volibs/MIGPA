@@ -41,7 +41,7 @@ a { color: inherit; }
 .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; padding-block: 36px 64px; }
 .hero-grid > * { min-width: 0; }
 .eyebrow { color: var(--gold); font-weight: 800; font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; }
-.hero h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.04; font-weight: 800; margin-top: 14px; }
+.hero h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.04; font-weight: 800; }
 .hero .lede { color: var(--hero-muted); font-size: 18px; max-width: 34ch; margin-top: 16px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .btn { display: inline-flex; align-items: center; gap: 9px; font: inherit; font-weight: 800; font-size: 15px; border: 0; border-radius: 14px; padding: 14px 20px; text-decoration: none; cursor: pointer; }
@@ -142,8 +142,7 @@ footer { margin-top: 72px; border-top: 1px solid var(--line); padding-block: 24p
     </nav>
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">For MIU students</div>
-        <h1>Your whole semester in one app.</h1>
+        <h1>Your whole MIU semester in one app.</h1>
         <p class="lede">Timetable, rooms, GPA, attendance and deadlines from the Student Portal and Moodle. Sign in once and MiGPA keeps it all up to date.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" id="hero-btn" href="#download"><svg><use href="#i-down"/></svg><span>Download MiGPA</span></a>
