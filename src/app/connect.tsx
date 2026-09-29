@@ -15,12 +15,17 @@ export default function Connect() {
   const { s, linkMoodle, linkSample, finishOnboarding } = useStore();
   const c = useColors(), router = useRouter();
   const [busy, setBusy] = useState<"portal" | "moodle" | null>(null);
+  const [err, setErr] = useState("");
 
   const connect = async (k: "portal" | "moodle") => {
-    setBusy(k);
+    setBusy(k); setErr("");
     try {
-      if (k === "moodle") await linkMoodle();
-      else router.push("/link-portal");
+      if (k === "moodle") {
+        const r = await linkMoodle();
+        if (!r.ok && r.error) setErr(r.error);
+      } else router.push("/link-portal");
+    } catch {
+      setErr("Couldn't reach MIU sign-in. Check your connection and try again.");
     } finally { setBusy(null); }
   };
 
@@ -41,6 +46,7 @@ export default function Connect() {
     <Screen title={`Hi ${s.user?.name.split(" ")[0] ?? ""}, let's bring your MIU accounts in.`} subtitle="Sign in to each once, on MIU's own pages. MiGPA never sees your password.">
       {step("portal", "building", "Student Portal", "Timetable, rooms, credit hours, grades, payments")}
       {step("moodle", "book", "Moodle", "Assignments, quizzes, coursework marks, files")}
+      {err ? <Text style={{ color: c.bad, fontSize: 13, paddingHorizontal: 4 }}>{err}</Text> : null}
       <Button label="Continue" disabled={!s.links.portal || !s.links.moodle} onPress={async () => { await requestAlarmPermission().catch(() => false); await finishOnboarding(); }} />
       <Pressable onPress={() => { linkSample("portal"); linkSample("moodle"); }} style={{ paddingVertical: 8 }}>
         <Text style={{ color: c.muted, fontSize: 13, textAlign: "center" }}>

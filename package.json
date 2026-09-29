@@ -43,7 +43,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test src/core/*.test.ts",
     "tones": "python3 scripts/make_tones.py",
-    "build:web": "expo export --platform web"
+    "build:web": "expo export --platform web",
+    "lint": "expo lint"
   },
   "private": true
 }

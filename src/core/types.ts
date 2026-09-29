@@ -79,7 +79,7 @@ export interface Prefs {
   theme: Theme;
 }
 
-export interface User { email: string; id: string; name: string; via: "google" | "demo" }
+export interface User { email: string; id: string; name: string; via: "google" | "demo" | "moodle" }
 
 export interface Link { at: number }
 

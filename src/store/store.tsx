@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { parseSchoolEmail } from "../core/email";
 import { moodleDemo, portalDemo } from "../connectors/demo";
 import { fetchMoodle, signInMoodle } from "../connectors/moodle";
 import { fetchPortal } from "../connectors/portal";
@@ -16,8 +17,9 @@ interface Store {
   ready: boolean;
   signIn(u: User): void;
   signOut(): void;
-  /** Opens MIU's Moodle sign-in; returns true once a real token is stored. */
-  linkMoodle(): Promise<boolean>;
+  /** Opens MIU's Moodle sign-in. Stores the token and, if no one is signed in yet, sets the real
+   * identity from Moodle. Returns why it failed so the screen can show it. */
+  linkMoodle(): Promise<{ ok: true } | { ok: false; error?: string }>;
   /** Called by the portal WebView once it has read the student's session token. */
   linkPortal(token: string): Promise<void>;
   /** Links an account to sample data (used for the web preview and testing). */
@@ -79,11 +81,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     signIn: u => setS(prev => ({ ...prev, user: u })),
     signOut: () => { clearToken("moodle"); clearToken("portal"); setS(emptyState()); },
     linkMoodle: async () => {
-      const token = await signInMoodle();
-      if (!token) return false;
-      await setToken("moodle", token);
-      setS(prev => ({ ...prev, links: { ...prev.links, moodle: { at: 0 } } }));
-      return true;
+      const res = await signInMoodle();
+      if (!res) return { ok: false }; // student closed the sign-in
+      if ("error" in res) return { ok: false, error: res.error };
+      await setToken("moodle", res.token);
+      const who = res.username ? parseSchoolEmail(res.username) : null;
+      setS(prev => ({
+        ...prev,
+        // First real sign-in also gives us who they are, so the app stops showing the sample student.
+        user: prev.user && prev.user.via !== "demo" ? prev.user
+          : { name: who?.name || res.name || "Student", id: who?.id || "", email: who?.email || res.username || "", via: "moodle" },
+        links: { ...prev.links, moodle: { at: 0 } },
+      }));
+      return { ok: true };
     },
     linkPortal: async token => {
       await setToken("portal", token);

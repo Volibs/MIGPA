@@ -27,16 +27,30 @@ export function parseLaunchToken(url: string): string | null {
   } catch { return null; }
 }
 
+/** A finished sign-in: either a real web-service token (+ the student's name) or a human-readable reason it failed. */
+export type MoodleSignIn = { token: string; name?: string; username?: string } | { error: string } | null;
+
 /**
  * Opens MIU's Moodle sign-in (the same page the official Moodle app uses) in a secure in-app browser.
- * The student signs in with "Continue with Google"; Moodle then redirects to `migpa://token=…` and we
- * keep only that web-service token. Returns null if the student cancels.
+ * The student signs in with "Continue with Google"; Moodle then redirects back with a web-service token
+ * and we keep only that token. Returns null if the student closes it, or `{ error }` if Moodle refused.
+ *
+ * We ask Moodle to redirect to our own `migpa://` scheme (the `urlscheme` param below), which it honours
+ * unless an admin forced a different one. MIU also has the official Moodle phone app; that app owns the
+ * `moodlemobile` scheme, but because we pass our own scheme it doesn't intercept our sign-in.
  */
-export async function signInMoodle(): Promise<string | null> {
+export async function signInMoodle(): Promise<MoodleSignIn> {
   const passport = String(Math.random() * 1000);
-  const result = await WebBrowser.openAuthSessionAsync(launchUrl(passport), "migpa://");
-  if (result.type !== "success" || !result.url) return null;
-  return parseLaunchToken(result.url);
+  const result = await WebBrowser.openAuthSessionAsync(launchUrl(passport), "migpa://").catch(() => null);
+  if (!result || result.type !== "success" || !result.url) return null; // cancelled / dismissed
+  const token = parseLaunchToken(result.url);
+  if (!token) return { error: "Moodle didn't return a sign-in token. MIU may need to allow the app to connect." };
+  try {
+    const info = await call<SiteInfo>(token, "core_webservice_get_site_info");
+    return { token, name: info.fullname, username: info.username };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Moodle rejected the sign-in token." };
+  }
 }
 
 async function call<T>(token: string, fn: string, params: Record<string, string | number> = {}): Promise<T> {
@@ -48,7 +62,7 @@ async function call<T>(token: string, fn: string, params: Record<string, string 
   return j as T;
 }
 
-interface SiteInfo { userid: number; fullname: string }
+interface SiteInfo { userid: number; fullname: string; username?: string }
 interface CalEvent { id: number; name: string; modulename?: string; timesort: number; course?: { id: number; shortname: string } }
 interface CourseRow { id: number; shortname: string }
 interface Section { modules: { modname: string; name: string; contents?: { filename: string; timemodified: number; type: string }[] }[] }
